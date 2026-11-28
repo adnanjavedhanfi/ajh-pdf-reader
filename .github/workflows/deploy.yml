@@ -27,18 +27,19 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Install PDF.js
+      - name: Download PDF.js Viewer
         run: |
           mkdir -p dist
-          npm pack pdfjs-dist --pack-destination /tmp
-          tar -xzf /tmp/pdfjs-dist-*.tgz -C /tmp
-          cp -R /tmp/package/. dist/
+          curl -L --fail \
+            -o /tmp/pdfjs.zip \
+            https://github.com/mozilla/pdf.js/releases/download/v6.5.438/pdfjs-6.5.438-dist.zip
+          unzip -q /tmp/pdfjs.zip -d dist
 
       - name: Create Reader Homepage
         run: |
           cat > dist/index.html <<'EOF'
           <!DOCTYPE html>
-          <html>
+          <html lang="en">
           <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,7 +47,7 @@ jobs:
           </head>
           <body>
           <script>
-          window.location.href = "web/viewer.html";
+          window.location.replace("web/viewer.html");
           </script>
           </body>
           </html>
