@@ -41,12 +41,182 @@ jobs:
           <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>صلیب کے قضیے کا علمی محاکمہ</title>
+          <meta name="theme-color" content="#173d35">
+          <title>AJH DIGITAL LIBRARY</title>
+
+          <style>
+          * {
+            box-sizing: border-box;
+          }
+
+          body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1e9;
+            color: #173d35;
+          }
+
+          header {
+            background: #173d35;
+            color: white;
+            text-align: center;
+            padding: 20px 10px;
+            border-bottom: 4px solid #b89550;
+          }
+
+          header h1 {
+            margin: 0;
+            font-size: 23px;
+            letter-spacing: 1px;
+          }
+
+          header p {
+            margin: 8px 0 0;
+            color: #e8d6a8;
+            font-size: 13px;
+          }
+
+          .book-title {
+            text-align: center;
+            padding: 18px 10px 8px;
+          }
+
+          .book-title h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+          }
+
+          .book-title p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+          }
+
+          .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px;
+          }
+
+          .buttons a,
+          .buttons button {
+            background: #e8c96c;
+            color: #173d35;
+            border: 1px solid #173d35;
+            border-radius: 6px;
+            padding: 11px 17px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+          }
+
+          .buttons a:active,
+          .buttons button:active {
+            background: #d5b34f;
+          }
+
+          .reader {
+            width: 100%;
+            height: calc(100vh - 215px);
+            min-height: 450px;
+            border: 2px solid #173d35;
+            background: #ddd;
+          }
+
+          .reader iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+          }
+
+          footer {
+            text-align: center;
+            padding: 14px 8px;
+            font-size: 12px;
+            color: #666;
+          }
+
+          @media(max-width: 600px) {
+            header h1 {
+              font-size: 19px;
+            }
+
+            .book-title h2 {
+              font-size: 18px;
+            }
+
+            .buttons {
+              gap: 7px;
+            }
+
+            .buttons a,
+            .buttons button {
+              padding: 10px 12px;
+              font-size: 13px;
+            }
+
+            .reader {
+              height: calc(100vh - 230px);
+              min-height: 400px;
+            }
+          }
+          </style>
           </head>
+
           <body>
+
+          <header>
+            <h1>AJH DIGITAL LIBRARY</h1>
+            <p>علمی و تحقیقی کتب کا ڈیجیٹل کتب خانہ</p>
+          </header>
+
+          <section class="book-title">
+            <h2>صلیب کے قضیے کا علمی محاکمہ</h2>
+            <p>مصنف: عدنان جاوید حنفی</p>
+          </section>
+
+          <div class="buttons">
+
+            <a href="book.pdf" download>
+              کتاب ڈاؤن لوڈ کریں
+            </a>
+
+            <button onclick="openFullscreen()">
+              مکمل اسکرین
+            </button>
+
+            <a href="https://adnanjavedhanfi.blogspot.com/">
+              لائبریری میں واپس جائیں
+            </a>
+
+          </div>
+
+          <div class="reader" id="reader">
+
+            <iframe
+              src="web/viewer.html?file=book.pdf"
+              title="کتاب کا مطالعہ">
+            </iframe>
+
+          </div>
+
+          <footer>
+            تمام حقوق محفوظ ہیں © عدنان جاوید حنفی
+          </footer>
+
           <script>
-          window.location.replace("web/viewer.html?file=../book.pdf");
+          function openFullscreen() {
+            const reader = document.getElementById("reader");
+
+            if (reader.requestFullscreen) {
+              reader.requestFullscreen();
+            }
+          }
           </script>
+
           </body>
           </html>
           EOF
