@@ -1,0 +1,62 @@
+name: Deploy AJH PDF Reader
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install PDF.js
+        run: |
+          mkdir -p dist
+          npm pack pdfjs-dist --pack-destination /tmp
+          tar -xzf /tmp/pdfjs-dist-*.tgz -C /tmp
+          cp -R /tmp/package/. dist/
+
+      - name: Create Reader Homepage
+        run: |
+          cat > dist/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>AJH Digital Library</title>
+          </head>
+          <body>
+          <script>
+          window.location.href = "web/viewer.html";
+          </script>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
